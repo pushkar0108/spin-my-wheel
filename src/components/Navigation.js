@@ -22,8 +22,10 @@ import {
   SignInButton,
   SignedIn,
   SignedOut,
-  UserButton
+  UserButton,
+  OrganizationSwitcher,
 } from '@clerk/nextjs';
+
 import Image from 'next/image';
 import { setShowConfigModal, setShowFeedbackModal, incrementFullScreenCounter, showSnackBar } from "../redux/features/appSlice";
 import AppColorMode from "./AppColorMode";
@@ -206,6 +208,7 @@ function ResponsiveAppBar() {
             </SignedOut>
             <SignedIn>
               <UserButton />
+              <OrganizationSwitcher />
             </SignedIn>
             
             {/* <Menu
