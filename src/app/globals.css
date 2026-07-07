@@ -1574,3 +1574,41 @@ body::before {
   font-weight: 500;
   color: var(--danger);
 }
+
+/* AI-generation loading overlay: dims the mounted wheel inside .wheel-wrap */
+.wheel-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(2px);
+  border-radius: var(--radius-lg);
+}
+
+[data-theme="dark"] .wheel-loading-overlay {
+  background: rgba(11, 15, 23, 0.65);
+}
+
+.wheel-loading-overlay__spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 4px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  animation: wheelSpinnerRotate 0.8s linear infinite;
+}
+
+@keyframes wheelSpinnerRotate {
+  to { transform: rotate(360deg); }
+}
+
+.wheel-loading-overlay__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

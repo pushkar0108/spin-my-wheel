@@ -1,7 +1,5 @@
-import _ from 'lodash';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useDispatch, useSelector } from "react-redux";
-import Skeleton from '@mui/material/Skeleton';
 import useSound from 'use-sound';
 import winnerAudioFile from '../../public/sounds/winner.mp3';
 import { WHEEL_COLORS, PALETTES, SPINNING_SOUNDS } from '../config/constants';
@@ -145,28 +143,25 @@ function drawWheelSoft3d(ctx, active, rotation, cx, cy, radius, slice, dark, siz
 
 export default function WheelComponentWrapper({ isLoading }) {
   // Renders inside the reference's .wheel-wrap, which supplies the square
-  // footprint (aspect-ratio: 1) — children just fill it.
+  // footprint (aspect-ratio: 1) — children just fill it. The canvas stays
+  // mounted during AI generation; loading feedback is an overlay on top.
   return (
-    isLoading ?
-    <Skeleton
-      variant="circular"
-      animation="wave"
-      sx={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.12))',
-      }} />
-    :
-    <WheelComponent />
+    <>
+      <WheelComponent />
+      {isLoading && (
+        <div className="wheel-loading-overlay" role="status">
+          <div className="wheel-loading-overlay__spinner" aria-hidden="true"></div>
+          <span className="wheel-loading-overlay__label">Creating your wheel…</span>
+        </div>
+      )}
+    </>
   )
 }
 
 export function WheelComponent() {
   const dispatch = useDispatch();
   const {
-    segments, selectedPalette, spinningSoundIndex, spinningSoundVolume, muteWheel,
+    segments, selectedPalette, spinningSoundIndex, spinningSoundVolume, muteWheel, isLoading,
   } = useSelector((state) => state.app);
 
   const canvasRef = useRef(null);
@@ -195,15 +190,27 @@ export function WheelComponent() {
     volume: spinningSoundVolume,
   });
 
-  const [playWinningSound] = useSound(winnerAudioFile, {
-    volume: 1,
-  });
-
-  const playDebouncedWinningSound = _.debounce(playWinningSound, 9 * 1000);
-
   useEffect(() => {
     sound && sound.volume(muteWheel ? 0 : spinningSoundVolume);
   }, [muteWheel]);
+
+  // Winner sound is preloaded once on mount so playback at spin completion
+  // is instant (creating/loading it at play time added audible lag).
+  const winnerAudioRef = useRef(null);
+  // Mute is read through a ref at completion time — the spin runs 4-5.5s,
+  // long enough for the user to toggle mute mid-spin.
+  const muteRef = useRef(muteWheel);
+  muteRef.current = muteWheel;
+
+  useEffect(() => {
+    const audio = new Audio(winnerAudioFile);
+    audio.preload = 'auto';
+    winnerAudioRef.current = audio;
+    return () => {
+      audio.pause();
+      winnerAudioRef.current = null;
+    };
+  }, []);
 
   const setupCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -310,11 +317,10 @@ export function WheelComponent() {
     spinningRef.current = true;
     setIsSpinning(true);
 
-    // Same sound calls the previous wheel made on spin start; mute is
+    // Spin sound starts with the spin; it is stopped in the completion
+    // block below, exactly when the wheel stops. Mute/volume/selection are
     // handled by the useSound wiring above.
     play();
-    setTimeout(stop, 4000);
-    playDebouncedWinningSound();
 
     const winnerIndex = Math.floor(Math.random() * active.length);
     const winnerSegment = tuplesRef.current[winnerIndex];
@@ -346,6 +352,15 @@ export function WheelComponent() {
         spinFrameRef.current = null;
         setIsSpinning(false);
 
+        // Wheel stopped: cut the spin sound, fire the winner sound in the
+        // same synchronous path that opens the modal (no overlap, no lag).
+        stop();
+        const winnerAudio = winnerAudioRef.current;
+        if (winnerAudio && !muteRef.current) {
+          winnerAudio.currentTime = 0;
+          winnerAudio.play().catch(() => {});
+        }
+
         // Same side effects the previous wheel's onRest triggered:
         // addResult opens the winner modal + confetti via its reducer.
         dispatch(addResult(winnerSegment));
@@ -361,7 +376,7 @@ export function WheelComponent() {
   return (
     <>
       <canvas ref={canvasRef} id="wheelCanvas" aria-label="Spinning wheel" onClick={handleSpin}></canvas>
-      <button type="button" className="spin-btn" id="spinBtn" onClick={handleSpin} disabled={isSpinning}>Spin</button>
+      <button type="button" className="spin-btn" id="spinBtn" onClick={handleSpin} disabled={isSpinning || isLoading}>Spin</button>
     </>
   )
 }
