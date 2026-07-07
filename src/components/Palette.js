@@ -5,10 +5,10 @@ export default function Palette({ colors, selected }) {
   return (
     <Box 
       className="m-2 rounded-xl overflow-hidden cursor-pointer" 
-      sx={{ 
-        width: 100, 
+      sx={{
+        width: 100,
         height: 70,
-        border: selected ? "2px solid red" : "",
+        border: selected ? "2px solid #F1334E" : "2px solid #E9E7E4",
       }}>
       <Box sx={{
         display: 'flex',

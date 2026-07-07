@@ -1,9 +1,16 @@
 import App from 'next/app';
 import Script from 'next/script';
+import { Inter } from 'next/font/google';
 import { ClerkProvider } from '@clerk/nextjs';
 
 import "../app/globals.css";
 import ReduxProvider from '../redux/provider';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+});
 
 class MyApp extends App {
   render() {
@@ -75,9 +82,18 @@ class MyApp extends App {
           strategy="beforeInteractive"
           crossOrigin="anonymous"
         />
+        <style
+          // next/font emits a hashed font-family name, so the reference CSS's
+          // `--font: "Inter", ...` can't resolve it by name — bind it to body here.
+          dangerouslySetInnerHTML={{
+            __html: `body { font-family: ${inter.style.fontFamily}, system-ui, -apple-system, sans-serif; }`,
+          }}
+        />
         <ClerkProvider>
           <ReduxProvider>
-            <Component {...pageProps} key={router.route}/>
+            <div className={inter.className}>
+              <Component {...pageProps} key={router.route}/>
+            </div>
           </ReduxProvider>
         </ClerkProvider>
         

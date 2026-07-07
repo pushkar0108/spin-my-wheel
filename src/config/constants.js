@@ -4,8 +4,14 @@ import sound3 from '../../public/sounds/3.mp3';
 import sound4 from '../../public/sounds/4.mp3';
 import winnerSound1 from '../../public/sounds/winner.mp3';
 
+// Flat wheel palette from the UI reference (ui-reference-app.js WHEEL_COLORS)
+export const WHEEL_COLORS = [
+  "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316",
+  "#eab308", "#22c55e", "#14b8a6", "#6366f1", "#a855f7",
+];
+
 export const PALETTES = [
-  ['#c7160c', '#fff'],
+  WHEEL_COLORS,
   ["#FAD900", "#001C2F", "#B0A68F"],
   ["#FF404E", "#012D41", "#1BA5B8", "#DAECF3"],
   ["#C77966", "#2F343B", "#7E827A", "#E3CDA4"],

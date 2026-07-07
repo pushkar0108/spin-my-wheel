@@ -1,12 +1,19 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { YES_NO_DEFAULT_SEGMENTS } from '../../config/constants';
-import getLLMConfig from "../../services/gemini";
 
 export const fetchLLMGeneratedConfig = createAsyncThunk(
   'users/fetchByIdStatus',
   async (userPrompt, thunkAPI) => {
-    const config = await getLLMConfig(userPrompt);
-    return config;
+    const res = await fetch('/api/generate-wheel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: userPrompt }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return thunkAPI.rejectWithValue(data.error || 'Something went wrong. Please try again.');
+    }
+    return data; // { items: string[] }
   }
 )
 
@@ -31,6 +38,7 @@ const appSlice = createSlice({
     winningSoundVolume: 0.6,
     isLoading: false,
     error: null,
+    aiWheelCounter: 0,
     snackbar: {
       open: false,
       severity: 'error', // error, success
@@ -102,20 +110,16 @@ const appSlice = createSlice({
       })
       .addCase(fetchLLMGeneratedConfig.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.itemBackgroundColors = action.payload.itemBackgroundColors;
-        state.segments = action.payload.items.map(item => {
-          return [item.label, true];
-        });
+        state.itemBackgroundColors = null;
+        state.segments = action.payload.items.map(label => [label, true]);
+        // Signals BasicTabs to flip back to the Inputs tab so the new list is visible.
+        state.aiWheelCounter += 1;
       })
       .addCase(fetchLLMGeneratedConfig.rejected, (state, action) => {
-        state.error = "Something went wrong. Please try again later.";
+        // Surfaced inline under the ai-prompt row (not the snackbar); the
+        // current wheel items are intentionally left untouched.
+        state.error = action.payload || "Something went wrong. Please try again later.";
         state.isLoading = false;
-        state.snackbar = {
-          open: true,
-          severity: 'error',
-          title: 'Error',
-          message: state.error,
-        };
       });
   }
 });

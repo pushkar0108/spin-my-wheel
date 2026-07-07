@@ -4,6 +4,9 @@ import { useDispatch } from "react-redux";
 import Layout from '../components/Layout';
 import HowToUse from '../components/HowToUse';
 import WhatToUse from '../components/WhatToUse';
+import DiscoverMore from '../components/DiscoverMore';
+import CtaBanner from '../components/CtaBanner';
+import ReadyWheels from '../components/ReadyWheels';
 import FullscreenWheel from '../components/FullscreenWheel';
 import { YES_NO_DEFAULT_SEGMENTS } from '../config/constants';
 import { setSegments, setSelectedPalette } from "../redux/features/appSlice";
@@ -26,7 +29,10 @@ export default function Home() {
       </Head>
       <FullscreenWheel />
       <HowToUse />
+      <DiscoverMore />
       <WhatToUse />
+      <CtaBanner />
+      <ReadyWheels />
     </Layout>
   );
 }

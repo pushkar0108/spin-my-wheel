@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 500 500" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;">
+    <defs>
+        <filter id="softShadow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+        </filter>
+        <filter id="hubGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#F1334E" flood-opacity="0.45"/>
+        </filter>
+    </defs>
+    <!-- pointer -->
+    <path d="M250,200 L270,150 L230,150 Z" style="fill:#F1334E;" filter="url(#softShadow)"/>
+    <!-- hub -->
+    <g filter="url(#hubGlow)">
+        <circle cx="250" cy="250" r="62" style="fill:#F1334E;stroke:#FFFFFF;stroke-width:9;"/>
+    </g>
+    <text x="250" y="251" text-anchor="middle" dominant-baseline="central" style="font-family:'Inter',sans-serif;font-weight:800;font-size:32px;fill:#FFFFFF;letter-spacing:1px;">SPIN</text>
+</svg>
