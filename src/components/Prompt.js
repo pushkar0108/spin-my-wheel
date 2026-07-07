@@ -6,6 +6,30 @@ export default function Prompt() {
   const dispatch = useDispatch();
   const { isLoading, error } = useSelector((state) => state.app);
   const [prompt, setPrompt] = React.useState('');
+  const [showError, setShowError] = React.useState(false);
+  const errorTimerRef = React.useRef(null);
+
+  // Errors auto-dismiss after 3s. The thunk's pending case nulls the error,
+  // so every retry re-fires this effect: the old timer is cleared (no
+  // stacking) and a fresh 3s window starts; cleanup also covers unmount.
+  React.useEffect(() => {
+    if (errorTimerRef.current) {
+      clearTimeout(errorTimerRef.current);
+      errorTimerRef.current = null;
+    }
+    if (error) {
+      setShowError(true);
+      errorTimerRef.current = setTimeout(() => {
+        setShowError(false);
+        errorTimerRef.current = null;
+      }, 3000);
+    } else {
+      setShowError(false);
+    }
+    return () => {
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    };
+  }, [error]);
 
   const handleSubmit = async () => {
     const trimmed = prompt.trim();
@@ -47,7 +71,7 @@ export default function Prompt() {
           {isLoading ? 'Creating…' : 'Create Wheel'}
         </button>
       </div>
-      {error && (
+      {showError && error && (
         <p className="ai-prompt-error" role="alert">{error}</p>
       )}
     </>
