@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-color="coral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Spin the wheel to make random choices. Build your own wheel for decisions, prizes, education, and more." />
+  <title>Spin the Wheel: Random Picker Generator | PickerWheel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a href="#" class="logo">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">PickerWheel</span>
+      </a>
+      <nav class="header-nav">
+        <button type="button" class="nav-btn" data-action="blog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Blog
+        </button>
+        <button type="button" class="nav-btn" data-action="feedback">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Feedback
+        </button>
+        <button type="button" class="nav-btn" data-action="share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Share
+        </button>
+        <button type="button" class="nav-btn" data-action="settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+        <button type="button" class="nav-btn" data-action="fullscreen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Full Screen
+        </button>
+        <div class="color-picker" id="colorPicker" aria-label="Color theme">
+          <button type="button" class="color-swatch" data-color="ocean" title="Ocean" aria-label="Ocean theme"></button>
+          <button type="button" class="color-swatch" data-color="violet" title="Violet" aria-label="Violet theme"></button>
+          <button type="button" class="color-swatch" data-color="emerald" title="Emerald" aria-label="Emerald theme"></button>
+          <button type="button" class="color-swatch" data-color="rose" title="Rose" aria-label="Rose theme"></button>
+          <button type="button" class="color-swatch" data-color="amber" title="Amber" aria-label="Amber theme"></button>
+          <button type="button" class="color-swatch" data-color="slate" title="Slate" aria-label="Slate theme"></button>
+          <button type="button" class="color-swatch active" data-color="coral" title="Coral" aria-label="Coral theme"></button>
+        </div>
+        <button type="button" class="nav-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <button type="button" class="nav-btn nav-btn--primary">Sign in</button>
+      </nav>
+    </header>
+
+    <main class="main" id="mainLayout">
+      <section class="wheel-section">
+        <div class="wheel-controls">
+          <label class="toggle">
+            <input type="checkbox" id="muteToggle" />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Mute Wheel</span>
+          </label>
+        </div>
+
+        <div class="wheel-card">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="520" height="520" aria-label="Spinning wheel"></canvas>
+            <button type="button" class="spin-btn" id="spinBtn">Spin</button>
+          </div>
+        </div>
+
+        <div class="wheel-table hidden" id="wheelTable">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th>Weight</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-topbar">
+          <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-expanded="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            Collapse panel
+          </button>
+        </div>
+        <div class="sidebar-intro">
+          <h2 class="sidebar-title">Spin the Wheel &amp; <span class="text-accent">Random Picker</span></h2>
+          <p class="sidebar-desc">Create your custom wheel for games, raffles, and quick decisions. Free, fair, and random.</p>
+        </div>
+
+        <div class="ai-prompt">
+          <div class="ai-prompt__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 19l1 3 1-3 3-1-3-1-1-3-1 3-3 1 3 1z"/></svg>
+          </div>
+          <input
+            type="text"
+            class="ai-input"
+            placeholder="Enter your prompt to create AI generated wheel"
+            id="aiPrompt"
+          />
+          <button type="button" class="btn btn--ghost" id="createWheelBtn">Create Wheel</button>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button
+            type="button"
+            class="tab active"
+            role="tab"
+            aria-selected="true"
+            data-tab="inputs"
+            id="tabInputs"
+          >
+            Inputs <span class="tab-count" id="inputCount">10</span>
+          </button>
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            aria-selected="false"
+            data-tab="results"
+            id="tabResults"
+          >
+            Results
+          </button>
+        </div>
+
+        <div class="tab-panel active" id="panelInputs" role="tabpanel">
+          <div class="add-row">
+            <input
+              type="text"
+              class="item-input"
+              placeholder="Enter Item"
+              id="itemInput"
+            />
+            <button type="button" class="btn btn--accent" id="addBtn">Add to List</button>
+          </div>
+
+          <div class="list-actions">
+            <button type="button" class="chip-btn" id="sortBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+              Sort
+            </button>
+            <button type="button" class="chip-btn" id="shuffleBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              Shuffle
+            </button>
+          </div>
+
+          <ul class="item-list" id="itemList"></ul>
+        </div>
+
+        <div class="tab-panel" id="panelResults" role="tabpanel" hidden>
+          <div class="results-empty" id="resultsEmpty">
+            <div class="results-empty__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <p>No spins yet</p>
+            <span>Results will appear here after you spin the wheel.</span>
+          </div>
+          <ul class="results-list" id="resultsList"></ul>
+        </div>
+      </aside>
+
+      <button type="button" class="sidebar-expand-btn" id="sidebarExpandBtn" aria-label="Show sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        Show panel
+      </button>
+    </main>
+
+    <section class="intro">
+      <h1>Spin the wheel to make random choices</h1>
+      <p>Build your own wheel to make random decisions, hand out prizes, gamify education, or more…</p>
+    </section>
+
+    <section class="steps" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle" class="section-title">How it works</h2>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-card__num">1</span>
+          <h3>Add slices</h3>
+          <p>You have the flexibility to add up to 30 slices to the wheel. You can either manually input your entries in the adjacent box or import a list all at once.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__num">2</span>
+          <h3>Customize</h3>
+          <p>Customize the wheel to your preferences. You can configure themes, sounds, speed, and duration—all adjustable through the settings menu!</p>
+        </article>
+        <article class="step-card">
+          <span class="step-card__num">3</span>
+          <h3>Spin</h3>
+          <p>Click the Spin button to set the wheel in motion. It will come to a stop on one random slice selected by our algorithm.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="discover" aria-labelledby="discoverTitle">
+      <h2 id="discoverTitle" class="section-title">Discover more</h2>
+      <div class="discover-tags">
+        <a href="#" class="discover-tag">Casual Games</a>
+        <a href="#" class="discover-tag">Programming</a>
+        <a href="#" class="discover-tag">Educational Resources</a>
+        <a href="#" class="discover-tag">Visual Art &amp; Design</a>
+        <a href="#" class="discover-tag">Merit Prizes &amp; Contests</a>
+        <a href="#" class="discover-tag">Social Sciences</a>
+      </div>
+    </section>
+
+    <section class="use-cases" aria-labelledby="useCasesTitle">
+      <div class="use-cases__header">
+        <h2 id="useCasesTitle" class="section-title">What can I use the wheel for?</h2>
+        <p class="section-desc">A few ideas on how you can use a random spinner wheel at work, at home, or in the classroom.</p>
+      </div>
+      <div class="use-cases-grid">
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">🎁</div>
+          <h3>Random prize draw</h3>
+          <p>Pick a random winner out of a list of potential winners. Ideal for random Twitter prize draws, or other prize games.</p>
+        </article>
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">⚖️</div>
+          <h3>Help fix arguments</h3>
+          <p>If you can't agree on something, use the wheel to make a final, random, decision.</p>
+        </article>
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">💼</div>
+          <h3>At work</h3>
+          <p>At standup meetings, use the wheel to draw a random person who should speak first.</p>
+        </article>
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">📚</div>
+          <h3>In the classroom</h3>
+          <p>Gamify education by picking a student randomly who should answer the next question.</p>
+        </article>
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">🌙</div>
+          <h3>At a sleepover</h3>
+          <p>Make a wheel for the classic party game Truth or Dare. The wheel decides if the next player should say a truth, or do a dare.</p>
+        </article>
+        <article class="use-case-card">
+          <div class="use-case-card__icon" aria-hidden="true">✅</div>
+          <h3>Help make a decision</h3>
+          <p>Create a Yes or No wheel that will help you make decisions faster.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="cta-banner__content">
+        <h2>Let's give the wheel a Spin!</h2>
+        <p>Happy Spinning!</p>
+      </div>
+      <button type="button" class="btn btn--accent btn--lg" id="scrollToSpin">Spin Now</button>
+    </section>
+
+    <section class="ready-wheels" aria-labelledby="readyWheelsTitle">
+      <h2 id="readyWheelsTitle" class="section-title">Ready-made wheels</h2>
+      <div class="ready-wheels-grid">
+        <a href="#" class="ready-wheel-card">
+          <span class="ready-wheel-card__dot" style="--dot-color: #ec4899"></span>
+          <span class="ready-wheel-card__label">Truth &amp; Dare wheel</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a href="#" class="ready-wheel-card">
+          <span class="ready-wheel-card__dot" style="--dot-color: #eab308"></span>
+          <span class="ready-wheel-card__label">Lucky 7 wheel</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a href="#" class="ready-wheel-card">
+          <span class="ready-wheel-card__dot" style="--dot-color: #3b82f6"></span>
+          <span class="ready-wheel-card__label">Random Decision wheel</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="#" class="logo logo--footer">
+          <span class="logo-icon" aria-hidden="true"></span>
+          <span class="logo-text">PickerWheel</span>
+        </a>
+        <p class="site-footer__tagline">The free online custom wheel and random picker for games, raffles, and decisions.</p>
+      </div>
+      <nav class="site-footer__col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#">Discover Wheels</a></li>
+          <li><a href="#">Create Wheel</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Feedback</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Popular wheels">
+        <h3>Popular Wheels</h3>
+        <ul>
+          <li><a href="#">Truth &amp; Dare wheel</a></li>
+          <li><a href="#">Lucky 7 wheel</a></li>
+          <li><a href="#">Random Decision wheel</a></li>
+          <li><a href="#">Yes or No wheel</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__col" aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Our terms</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p>&copy; 2026 PickerWheel. All rights reserved.</p>
+      <div class="site-footer__social">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="result-modal hidden" id="resultModal" role="dialog" aria-modal="true">
+    <div class="result-modal__backdrop"></div>
+    <div class="result-modal__card">
+      <div class="result-modal__confetti" aria-hidden="true"></div>
+      <p class="result-modal__label">Winner</p>
+      <h2 class="result-modal__value" id="modalWinner"></h2>
+      <button type="button" class="btn btn--accent btn--lg" id="closeModal">Done</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

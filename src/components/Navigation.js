@@ -1,23 +1,6 @@
 import * as React from 'react';
-import * as NextLink from 'next/link';
+import Link from 'next/link';
 import { useDispatch } from "react-redux";
-import { useRouter } from 'next/router';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
-import SettingsIcon from '@mui/icons-material/Settings';
-import FullscreenIcon from '@mui/icons-material/Fullscreen';
-import ShareIcon from '@mui/icons-material/Share';
-import FeedbackIcon from '@mui/icons-material/Feedback';
-import SpeakerNotesIcon from '@mui/icons-material/SpeakerNotes';
 import {
   SignInButton,
   SignedIn,
@@ -26,26 +9,12 @@ import {
   OrganizationSwitcher,
 } from '@clerk/nextjs';
 
-import Image from 'next/image';
 import { setShowConfigModal, setShowFeedbackModal, incrementFullScreenCounter, showSnackBar } from "../redux/features/appSlice";
-import AppColorMode from "./AppColorMode";
 
-const pages = [{
-  title: 'Blog',
-  icon: <SpeakerNotesIcon />,
-  onClick: (dispatch, router) => {
-    router.push(`/blog`);
-  },
-}, {
-  title: 'Feedback',
-  icon: <FeedbackIcon />,
-  onClick: (dispatch) => {
-    dispatch(setShowFeedbackModal(true));
-  },
-}, {
-  title: 'Share',
-  icon: <ShareIcon />,
-  onClick: (dispatch) => {
+function Header({ mode, onToggleTheme }) {
+  const dispatch = useDispatch();
+
+  const handleShare = () => {
     const text = 'https://www.pickerwheel.in';
     navigator.clipboard.writeText(text);
     dispatch(showSnackBar({
@@ -54,190 +23,53 @@ const pages = [{
       title: 'Website copied to clipboard!',
       message: text,
     }));
-  },
-},{
-  title: 'Settings',
-  icon: <SettingsIcon />,
-  onClick: (dispatch) => {
-    dispatch(setShowConfigModal(true));
-  },
-},{
-  title: 'Full Screen',
-  icon: <FullscreenIcon />,
-  onClick: (dispatch) => {
-    dispatch(incrementFullScreenCounter());
-  },
-}];
-
-const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
-
-function ResponsiveAppBar() {
-  const dispatch = useDispatch();
-  const router = useRouter();
-  const [anchorElNav, setAnchorElNav] = React.useState(null);
-  const [anchorElUser, setAnchorElUser] = React.useState(null);
-
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
-  };
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
-  };
-
-  const handleCloseNavMenu = (page) => {
-    setAnchorElNav(null);
-  };
-
-  const handlePageClick = (page) => {
-    setAnchorElNav(null);
-    page.onClick(dispatch, router);
-  };
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
   };
 
   return (
-    <AppBar position="static" color="primary">
-      <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <Image
-            src="/images/wheel_icon.png"
-            width={50}
-            height={50}
-            alt="Picture of the author"
-          />
-          <Typography
-            variant="h7"
-            noWrap
-            component={NextLink}
-            href="/"
-            sx={{
-              ml: { xs: 2, md: 2 },
-              display: { xs: 'none', md: 'flex' },
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              color: 'inherit',
-              textDecoration: 'none',
-              fontFamily: 'circular',
-              fontSize: '21px !important',
-            }}
-          >
-            PickerWheel
-          </Typography>
-
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
-              color="inherit"
-            >
-              <MenuIcon />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{
-                display: { xs: 'block', md: 'none' },
-              }}
-            >
-              {pages.map((page) => (
-                <MenuItem key={page.title} onClick={() => handlePageClick(page)}>
-                  <Typography textAlign="center">{page.title} &nbsp;</Typography>
-                  {page.icon}
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
-          <Typography
-            variant="h5"
-            noWrap
-            component={NextLink}
-            href="/"
-            sx={{
-              mr: 2,
-              display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              // letterSpacing: '.3rem',
-              color: 'inherit',
-              textDecoration: 'none',
-            }}
-          >
-            Pickerwheel
-          </Typography>
-          
-          <Box sx={{ flexGrow: 1, flexDirection: 'row-reverse', display: { xs: 'none', md: 'flex' } }}>
-            {pages.map((page) => (
-              <Button
-                key={page.title}
-                onClick={() => handlePageClick(page)}
-                sx={{ my: 2, color: 'white', display: 'flex', alignItems: 'flex-start' }}
-              >
-                {page.title} &nbsp;
-                {page.icon}
-              </Button>
-            ))}
-          </Box>
-
-          <Box sx={{ display:'flex', flexGrow: 0 }}>
-            <AppColorMode />
-            {/* <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
-              </IconButton>
-            </Tooltip> */}
-
-            <SignedOut>
-              <SignInButton />
-            </SignedOut>
-            <SignedIn>
-              <UserButton />
-              <OrganizationSwitcher />
-            </SignedIn>
-            
-            {/* <Menu
-              sx={{ mt: '45px' }}
-              id="menu-appbar"
-              anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
-            >
-              {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography textAlign="center">{setting}</Typography>
-                </MenuItem>
-              ))}
-            </Menu> */}
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+    <header className="header">
+      <Link href="/" className="logo">
+        <span className="logo-icon" aria-hidden="true"></span>
+        <span className="logo-text">PickerWheel</span>
+      </Link>
+      <nav className="header-nav">
+        <Link href="/blog" className="nav-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Blog
+        </Link>
+        <button type="button" className="nav-btn" onClick={() => dispatch(setShowFeedbackModal(true))}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Feedback
+        </button>
+        <button type="button" className="nav-btn" onClick={handleShare}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Share
+        </button>
+        <button type="button" className="nav-btn" onClick={() => dispatch(setShowConfigModal(true))}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+        <button type="button" className="nav-btn" onClick={() => dispatch(incrementFullScreenCounter())}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Full Screen
+        </button>
+        <button type="button" className="nav-btn theme-toggle" id="themeToggle" aria-label="Toggle theme" onClick={onToggleTheme}>
+          <span className="theme-icon">
+            <svg className={`icon-sun${mode === 'dark' ? ' hidden' : ''}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg className={`icon-moon${mode === 'dark' ? '' : ' hidden'}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <SignedOut>
+          <SignInButton>
+            <button type="button" className="nav-btn nav-btn--primary">Sign in</button>
+          </SignInButton>
+        </SignedOut>
+        <SignedIn>
+          <UserButton />
+          <OrganizationSwitcher />
+        </SignedIn>
+      </nav>
+    </header>
   );
 }
 
-export default ResponsiveAppBar;
+export default Header;

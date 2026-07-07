@@ -1,7 +1,6 @@
 import * as React from "react";
 import Head from "next/head";
 import { useDispatch, useSelector } from "react-redux";
-import { CssBaseline } from "@mui/material";
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 
 import { ColorModeContext } from "../themeContext";
@@ -22,10 +21,32 @@ export const metadata = {
 
 export default function Layout({ children }) {
   const dispatch = useDispatch();
-  
+
   const { snackbar, showConfigModal, showFeedbackModal } = useSelector((state) => state.app);
 
-  const [mode, setMode] = React.useState('dark');
+  const [mode, setMode] = React.useState('light');
+  // Guards the persistence effect: don't write to localStorage until the
+  // saved value has been read back on mount.
+  const hydrated = React.useRef(false);
+
+  React.useEffect(() => {
+    const savedTheme = localStorage.getItem('pw-theme');
+    if (savedTheme === 'dark') setMode('dark');
+    // Accent color is hard-locked to coral; drop any theme saved by the
+    // removed color-picker feature.
+    localStorage.removeItem('pw-color');
+    hydrated.current = true;
+  }, []);
+
+  React.useEffect(() => {
+    if (mode === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (hydrated.current) localStorage.setItem('pw-theme', mode);
+  }, [mode]);
+
   const colorMode = React.useMemo(
     () => ({
       toggleColorMode: () => {
@@ -40,6 +61,79 @@ export default function Layout({ children }) {
       createTheme({
         palette: {
           mode,
+          primary: {
+            main: '#F1334E',
+            dark: '#D91F3C',
+            contrastText: '#FFFFFF',
+          },
+          secondary: {
+            main: '#FF6A3D',
+            contrastText: '#FFFFFF',
+          },
+          background: {
+            default: mode === 'light' ? '#FFFFFF' : '#121212',
+            paper: mode === 'light' ? '#FFFFFF' : '#1E1E1E',
+          },
+          text: {
+            primary: mode === 'light' ? '#111111' : '#F5F5F5',
+            secondary: mode === 'light' ? '#6B7280' : '#A1A1AA',
+          },
+          divider: mode === 'light' ? '#E9E7E4' : '#333333',
+        },
+        shape: {
+          borderRadius: 16,
+        },
+        typography: {
+          fontFamily: "'Inter', sans-serif",
+          fontSize: 16,
+          h1: { fontWeight: 800, letterSpacing: '-0.02em', fontSize: '3rem' },
+          h2: { fontWeight: 800, letterSpacing: '-0.02em', fontSize: '2.5rem' },
+          h3: { fontWeight: 800, letterSpacing: '-0.02em', fontSize: '2.25rem' },
+          h4: { fontWeight: 800, letterSpacing: '-0.01em', fontSize: '2.5rem' },
+          h5: { fontWeight: 700, letterSpacing: '-0.01em', fontSize: '1.75rem' },
+          h6: { fontWeight: 700, fontSize: '1.5rem' },
+          subtitle1: { fontSize: '1.125rem', lineHeight: 1.5 },
+          subtitle2: { fontSize: '1rem', lineHeight: 1.5 },
+          button: { fontWeight: 700, textTransform: 'none', fontSize: '0.95rem' },
+          body1: { fontWeight: 400, fontSize: '1.0625rem', lineHeight: 1.6 },
+          body2: { fontWeight: 500, fontSize: '0.9375rem', lineHeight: 1.6 },
+        },
+        components: {
+          MuiPaper: {
+            styleOverrides: {
+              root: {
+                backgroundImage: 'none',
+                boxShadow: 'none',
+                border: '1px solid #E9E7E4',
+              },
+              rounded: {
+                borderRadius: 20,
+              },
+            },
+          },
+          MuiButton: {
+            styleOverrides: {
+              root: {
+                borderRadius: 999,
+                boxShadow: 'none',
+                fontWeight: 700,
+                fontSize: '0.95rem',
+                textTransform: 'none',
+                padding: '8px 22px',
+              },
+              containedPrimary: {
+                // !important: Tailwind's Preflight resets `button, [type="button"]` to
+                // background-color:transparent with the same specificity as this MUI
+                // class, and Tailwind's stylesheet loads after MUI's emotion styles in
+                // this app's <head> — without !important that later, equal-specificity
+                // rule silently wins and every solid "contained" button renders invisible.
+                backgroundColor: '#F1334E !important',
+                '&:hover': {
+                  backgroundColor: '#D91F3C !important',
+                },
+              },
+            },
+          },
         },
       }),
     [mode],
@@ -51,15 +145,6 @@ export default function Layout({ children }) {
         <meta name="google-site-verification" content="0qeIngcvUH2pVGnfM-Z3nnw-VZ6lpnO7tOmtmCEbEoA" />
         <meta name="author" content="Pushkar Goel" />
         <link rel="shortcut icon" type="image/x-icon" href="/images/wheel-icon.png" />
-
-        {/* <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-        <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" /> */}
-
       </Head>
       <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3QZ4R2X" height="0" width="0" style={{
@@ -68,11 +153,14 @@ export default function Layout({ children }) {
         }}></iframe>
       </noscript>
 
-      
       <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Navigation />
-        {children}
+        <div className="app">
+          <Navigation
+            mode={mode}
+            onToggleTheme={colorMode.toggleColorMode}
+          />
+          {children}
+        </div>
         <Footer />
         <Modal
           width={{

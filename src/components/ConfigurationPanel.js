@@ -39,7 +39,7 @@ export default function ConfigurationPanel() {
   const { selectedPalette, spinningSpeed, spinningSoundIndex, spinningSoundVolume, winningSoundIndex, winningSoundVolume } = useSelector((state) => state.app);
 
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={3}>
       <Grid container item xs={12}>
 
         <Grid item xs={8}>
@@ -54,13 +54,13 @@ export default function ConfigurationPanel() {
       </Grid>
       
       <Grid item xs={12}>
-        <Typography sx={{ mt: 2, mb: 1.5 }} variant="h7" component="div">
+        <Typography sx={{ mt: 3, mb: 2, fontWeight: 700, color: '#111111' }} variant="subtitle1" component="div">
           Palette
         </Typography>
         <PaletteSelector />
       </Grid>
       <Grid item xs={12}>
-        <Typography sx={{ mt: 2, mb: 1.5 }} variant="h7" component="div">
+        <Typography sx={{ mt: 3, mb: 2, fontWeight: 700, color: '#111111' }} variant="subtitle1" component="div">
           Spinning Speed (This will increase speed time as well)
         </Typography>
         <Slider
@@ -74,7 +74,7 @@ export default function ConfigurationPanel() {
         />
       </Grid>
       <Grid item xs={12}>
-        <Typography sx={{ mt: 2, mb: 1.5 }} variant="h7" component="div">
+        <Typography sx={{ mt: 3, mb: 2, fontWeight: 700, color: '#111111' }} variant="subtitle1" component="div">
           Spining Sound
         </Typography>
         <SoundSelector 
@@ -96,7 +96,7 @@ export default function ConfigurationPanel() {
         />
       </Grid>
       <Grid item xs={12}>
-        <Typography sx={{ mt: 2, mb: 1.5 }} variant="h7" component="div">
+        <Typography sx={{ mt: 3, mb: 2, fontWeight: 700, color: '#111111' }} variant="subtitle1" component="div">
           Winning Sound
         </Typography>
         <SoundSelector

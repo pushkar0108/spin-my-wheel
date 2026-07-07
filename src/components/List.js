@@ -3,24 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import _ from "lodash";
 import update from 'immutability-helper';
 
-import Grid from '@mui/material/Grid';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
-
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemAvatar from '@mui/material/ListItemAvatar';
-import ListItemText from '@mui/material/ListItemText';
-import Avatar from '@mui/material/Avatar';
-import IconButton from '@mui/material/IconButton';
-import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
-import DeleteIcon from '@mui/icons-material/Delete';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import SortByAlphaIcon from '@mui/icons-material/SortByAlpha';
-import ShuffleIcon from '@mui/icons-material/Shuffle';
 import { setSegments } from "../redux/features/appSlice";
 
 const InputComponent = () => {
@@ -28,34 +10,29 @@ const InputComponent = () => {
     const { segments } = useSelector((state) => state.app);
     const [input, setInput] = useState("");
 
+    const handleAdd = () => {
+        if (input) {
+            const updatedSegments = [
+                [input, true],
+                ...segments
+            ];
+            dispatch(setSegments(updatedSegments));
+            setInput("");
+        }
+    };
+
     return (
-        <Grid container spacing={2} alignItems="center">
-            <Grid item xs={8}>
-                <TextField fullWidth
-                    id="standard-basic"
-                    label="Enter Item"
-                    variant="outlined"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    size="small"
-                />
-            </Grid>
-            <Grid item xs={4}>
-                <Button
-                    variant="outlined"
-                    onClick={() => {
-                        if (input) {
-                            const updatedSegments = [
-                                [input, true],
-                                ...segments
-                            ];
-                            dispatch(setSegments(updatedSegments));
-                            setInput("");
-                        }
-                    }}
-                >Add to List</Button>
-            </Grid>
-        </Grid>
+        <div className="add-row">
+            <input
+                type="text"
+                className="item-input"
+                placeholder="Enter Item"
+                id="itemInput"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+            />
+            <button type="button" className="btn btn--accent" id="addBtn" onClick={handleAdd}>Add to List</button>
+        </div>
     )
 };
 
@@ -80,72 +57,78 @@ export default function SegmentList() {
     return (
         <>
             <InputComponent />
-            <Stack direction="row" spacing={1} className="m-4">
-                <Chip onClick={() => {
-                    const updatedSegments = _.sortBy(segments, [0]);
-                    dispatch(setSegments(updatedSegments));
-                }}
-                    icon={<SortByAlphaIcon />} 
-                    label="Sort" 
-                    variant="outlined"
-                />
-                <Chip onClick={() => {
-                    const updatedSegments = _.shuffle(segments);
-                    dispatch(setSegments(updatedSegments));
-                }}
-                    icon={<ShuffleIcon />} 
-                    label="Shuffle" 
-                    variant="outlined" 
-                />
-            </Stack>
+            <div className="list-actions">
+                <button
+                    type="button"
+                    className="chip-btn"
+                    id="sortBtn"
+                    onClick={() => {
+                        const updatedSegments = _.sortBy(segments, [0]);
+                        dispatch(setSegments(updatedSegments));
+                    }}
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+                    Sort
+                </button>
+                <button
+                    type="button"
+                    className="chip-btn"
+                    id="shuffleBtn"
+                    onClick={() => {
+                        const updatedSegments = _.shuffle(segments);
+                        dispatch(setSegments(updatedSegments));
+                    }}
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    Shuffle
+                </button>
+            </div>
 
-            <List style={{
-                height: "42vh",
-                overflow: "scroll"
-            }}>
-                {
-                    segments.map((segment, index) => {
-                        const [text, visible] = segment;
-                        return (
-                            <ListItem
-                                key={text + index}
-                                secondaryAction={
-                                    <>
-                                        <IconButton
-                                            onClick={() => {
-                                                handleDelete(index);
-                                            }}
-                                            edge="end" aria-label="delete">
-                                            <DeleteIcon />
-                                        </IconButton>
-                                        <IconButton
-                                            onClick={() => {
-                                                handleVisibility(index);
-                                            }}
-                                            edge="end" aria-label="visibility">
-                                                {
-                                                    visible ?
-                                                    <VisibilityIcon /> :
-                                                    <VisibilityOffIcon />
-                                                }
-                                        </IconButton>
-                                    </>
-
-                                }
-                            >
-                                <ListItemAvatar>
-                                    <Avatar>
-                                        <DragIndicatorIcon />
-                                    </Avatar>
-                                </ListItemAvatar>
-                                <ListItemText
-                                    primary={text}
-                                />
-                            </ListItem>
-                        )
-                    })
-                }
-            </List>
+            {
+                segments.length === 0 ? (
+                    <div className="results-empty">
+                        <div className="results-empty__icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+                        </div>
+                        <p>No items yet</p>
+                        <span>Add your first item above to start building the wheel.</span>
+                    </div>
+                ) : (
+                    <ul className="item-list" id="itemList">
+                        {
+                            segments.map((segment, index) => {
+                                const [text, visible] = segment;
+                                return (
+                                    <li key={text + index} className={`item-row${visible ? '' : ' hidden-item'}`}>
+                                        <span className="drag-handle" aria-hidden="true">⠿</span>
+                                        <span className="item-label">{text}</span>
+                                        <div className="item-actions">
+                                            <button
+                                                type="button"
+                                                className={`icon-btn visibility${visible ? '' : ' is-hidden'}`}
+                                                title={visible ? 'Hide' : 'Show'}
+                                                aria-label="Toggle visibility"
+                                                onClick={() => handleVisibility(index)}
+                                            >
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="icon-btn delete"
+                                                title="Delete"
+                                                aria-label="Delete"
+                                                onClick={() => handleDelete(index)}
+                                            >
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                                            </button>
+                                        </div>
+                                    </li>
+                                )
+                            })
+                        }
+                    </ul>
+                )
+            }
         </>
     )
 }

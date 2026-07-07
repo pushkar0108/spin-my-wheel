@@ -1,44 +1,3 @@
-import Grid from '@mui/material/Grid';
-import Card from '@mui/material/Card';
-import Avatar from '@mui/material/Avatar';
-import Typography from '@mui/material/Typography';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-
-const Component = ({ index, title, subTitle, imageSrc }) => {
-    return (
-        <Card className="m-8 ml-12 mr-12 rounded-2xl" sx={{ 
-            overflow: 'hidden' 
-        }}>
-            <CardMedia
-                sx={{ height: 140 }}
-                image={imageSrc}
-                title="green iguana"
-            />
-            <CardContent sx={{ position: 'relative' }}>
-                {/* <Avatar 
-                    sx={{ 
-                        width: 56, 
-                        height: 56, 
-                        top: "-30px",
-                        margin: "auto",
-                        position: 'absolute',
-                        left: 0,
-                        right: 0
-                    }}>
-                {index}
-                </Avatar> */}
-                <Typography sx={{ mt: 2, mb: 1.5 }} variant="h5" component="div" align="center">
-                    {title}
-                </Typography>
-                <Typography sx={{ mb: 1.5 }} color="text.secondary" align="center">
-                    {subTitle}
-                </Typography>
-            </CardContent>
-        </Card>
-    )
-}
-
 const items = [
     {
         title: "Random prize draw",
@@ -74,32 +33,24 @@ const items = [
 
 export default function WhatToUse({ }) {
     return (
-        <Grid container spacing={2} sx={{mt: 8}}>
-            <Grid item xs={12}>
-                <Typography variant="h5" component="div" align="center">
-                    What can I use the wheel for?
-                </Typography>
-                <Typography sx={{ mb: 1.5 }} color="text.secondary" align="center">
-                    A few ideas on how you can use a random spinner wheel at work, at home, or in the classroom.
-                </Typography>
-            </Grid>
-            <Grid container item xs={12} justifyContent="space-evenly">
+        <section className="use-cases" aria-labelledby="useCasesTitle">
+            <div className="use-cases__header">
+                <h2 id="useCasesTitle" className="section-title">What can I use the wheel for?</h2>
+                <p className="section-desc">A few ideas on how you can use a random spinner wheel at work, at home, or in the classroom.</p>
+            </div>
+            <div className="use-cases-grid">
                 {
-                    items.map((item, i) => {
+                    items.map((item) => {
                         return (
-                            <Grid key={item.title} item xs={12} md={4}>
-                                <Component
-                                    index={i+1}
-                                    title={item.title}
-                                    subTitle={item.subTitle}
-                                    imageSrc={item.imageSrc}
-                                />
-                            </Grid>
+                            <article key={item.title} className="use-case-card">
+                                <img className="use-case-card__img" src={item.imageSrc} alt={item.title} />
+                                <h3>{item.title}</h3>
+                                <p>{item.subTitle}</p>
+                            </article>
                         )
                     })
                 }
-            </Grid>
-        </Grid>
+            </div>
+        </section>
     )
 }
-

@@ -1,93 +1,68 @@
 import * as React from 'react';
-import Grid from '@mui/material/Grid';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import AppBar from '@mui/material/AppBar';
-import Container from '@mui/material/Container';
-import Link from '@mui/material/Link';
-import Image from 'next/image';
-import * as NextLink from 'next/link';
-
-import InstagramIcon from '@mui/icons-material/Instagram';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/Twitter';
-
-const NavigationList = ({ title, list, href }) => {
-  return (
-    <div className="m-4">
-      <Typography sx={{ mb: 1.5 }} variant="h6" component="div">
-        {title}
-      </Typography>
-      {
-        list.map(item => {
-          const {title, href = "dada"} = item;
-          return (
-              <Typography key={title} variant="caption" component="div">
-                <Link component={NextLink} underline='hover' href={href} color="text.primary">
-                  {title}
-                </Link>
-              </Typography>
-          )
-        })
-      }
-    </div>
-  )
-};
+import Link from 'next/link';
+import { useDispatch } from "react-redux";
+import { setShowFeedbackModal } from "../redux/features/appSlice";
 
 function Footer() {
+  const dispatch = useDispatch();
+
   return (
-    <AppBar position="static" color="primary">
-      <Container maxWidth="lg">
-        <Grid container justifyContent="space-evenly">
-          <Grid item xs={12} md={4}>
-            <div className="m-4">
-              <Image
-                className="mr-4"
-                src="/images/wheel_icon.png"
-                width={50}
-                height={50}
-                alt="Picture of the author"
-              />
-              <Typography sx={{ mb: 1.5 }} variant="caption" color="text.secondary">
-                Let&apos;s give the wheel a Spin! <br/>
-                Happy Spinning!
-              </Typography>
-              <Box sx={{ mt: 1.5 }}>
-                <a href='https://www.instagram.com/pickerwheel.in/' target='_blank'>
-                  <InstagramIcon sx={{ mr: 1 }} />
-                </a>
-                <a href='https://www.facebook.com/profile.php?id=61559167377801&mibextid=LQQJ4d' target='_blank'>
-                  <FacebookIcon sx={{ mr: 1 }} />
-                </a>
-                {/* <LinkedInIcon sx={{ mr: 1 }} />
-                <TwitterIcon sx={{ mr: 1 }} /> */}
-              </Box>
-            </div>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <NavigationList 
-              title="Ready-made wheels"
-              list={[
-                {title: "Truth & Dare wheel", href: "/truth-wheel"},
-                {title: "Lucky 7 wheel", href: "/lucky-7-wheel"},
-                {title: "Random Decision wheel", href: "/random-decision-wheel"},
-              ]}
-            />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <NavigationList 
-              title="Explore Community"
-              list={[
-                {title: "About us", href: "/about-us"},
-                {title: "Our terms", href: "/terms"},
-                {title: "FAQs", href: "/faq"},
-              ]}
-            />
-          </Grid>
-        </Grid>
-      </Container>
-    </AppBar>
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <div className="site-footer__brand">
+          <Link href="/" className="logo logo--footer">
+            <span className="logo-icon" aria-hidden="true"></span>
+            <span className="logo-text">PickerWheel</span>
+          </Link>
+          <p className="site-footer__tagline">The free online custom wheel and random picker for games, raffles, and decisions.</p>
+        </div>
+        <nav className="site-footer__col" aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><Link href="/">Discover Wheels</Link></li>
+            <li><Link href="/">Create Wheel</Link></li>
+            <li><Link href="/blog">Blog</Link></li>
+            <li>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  dispatch(setShowFeedbackModal(true));
+                }}
+              >
+                Feedback
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <nav className="site-footer__col" aria-label="Popular wheels">
+          <h3>Popular Wheels</h3>
+          <ul>
+            <li><Link href="/truth-wheel">Truth &amp; Dare wheel</Link></li>
+            <li><Link href="/lucky-7-wheel">Lucky 7 wheel</Link></li>
+            <li><Link href="/random-decision-wheel">Random Decision wheel</Link></li>
+            <li><Link href="/">Yes or No wheel</Link></li>
+          </ul>
+        </nav>
+        <nav className="site-footer__col" aria-label="Company">
+          <h3>Company</h3>
+          <ul>
+            <li><Link href="/about-us">About us</Link></li>
+            <li><Link href="/terms">Our terms</Link></li>
+            <li><Link href="/faq">FAQs</Link></li>
+            <li><Link href="/terms">Privacy Policy</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="site-footer__bottom">
+        <p>&copy; 2026 PickerWheel. All rights reserved.</p>
+        <div className="site-footer__social">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="https://www.facebook.com/profile.php?id=61559167377801&mibextid=LQQJ4d" target="_blank" rel="noreferrer" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/pickerwheel.in/" target="_blank" rel="noreferrer" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </footer>
   );
 }
 export default Footer;
