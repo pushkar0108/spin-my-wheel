@@ -144,7 +144,18 @@ export default function Layout({ children }) {
       <Head>
         <meta name="google-site-verification" content="0qeIngcvUH2pVGnfM-Z3nnw-VZ6lpnO7tOmtmCEbEoA" />
         <meta name="author" content="Pushkar Goel" />
-        <link rel="shortcut icon" type="image/x-icon" href="/images/wheel-icon.png" />
+        {/* Favicon set (generated from the wheel logo mark). Pages Router only
+            serves static files from /public, so these must live there — not
+            under src/app — for the browser's favicon requests to resolve. */}
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#c0392b" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="msapplication-config" content="/browserconfig.xml" />
+        <meta name="theme-color" content="#ffffff" />
       </Head>
       <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3QZ4R2X" height="0" width="0" style={{

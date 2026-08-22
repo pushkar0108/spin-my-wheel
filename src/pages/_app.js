@@ -96,7 +96,7 @@ class MyApp extends App {
             </div>
           </ReduxProvider>
         </ClerkProvider>
-        
+
       </>
     )
   }

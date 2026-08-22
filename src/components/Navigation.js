@@ -32,6 +32,18 @@ function Header({ mode, onToggleTheme }) {
         <span className="logo-text">PickerWheel</span>
       </Link>
       <nav className="header-nav">
+        <a
+          href="https://www.buymeacoffee.com/picker_wheel"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-btn nav-btn--bmc"
+          aria-label="Buy me a coffee"
+        >
+          <img
+            src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=picker_wheel&button_colour=FFDD00&font_colour=000000&font_family=Inter&outline_colour=000000&coffee_colour=ffffff"
+            alt="Buy me a coffee"
+          />
+        </a>
         <Link href="/blog" className="nav-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Blog

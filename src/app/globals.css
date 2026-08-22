@@ -221,6 +221,22 @@ body::before {
   background: var(--bg-muted);
 }
 
+.nav-btn--bmc {
+  padding: 0 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav-btn--bmc:hover {
+  background: none;
+}
+
+.nav-btn--bmc img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
 .nav-btn--primary {
   background: var(--accent);
   color: #fff;
